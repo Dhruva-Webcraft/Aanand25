@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Resources Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --bg: #0a0f1e;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: rgba(255,255,255,0.07);
+    --text: #e8edf5;
+    --muted: #8898aa;
+    --accent: #4f8ef7;
+    --accent2: #38d9a9;
+    --accent3: #f7934c;
+    --accent4: #c084fc;
+    --glow: rgba(79,142,247,0.18);
+    --radius: 18px;
+    --radius-sm: 10px;
+    --shadow: 0 8px 40px rgba(0,0,0,0.45);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── MESH GRADIENT BG ── */
+  .mesh {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .mesh span {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.13;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  .mesh span:nth-child(1) { width: 600px; height: 600px; background: var(--accent); top: -150px; left: -100px; animation-delay: 0s; }
+  .mesh span:nth-child(2) { width: 500px; height: 500px; background: var(--accent2); bottom: -100px; right: -100px; animation-delay: -6s; }
+  .mesh span:nth-child(3) { width: 400px; height: 400px; background: var(--accent4); top: 40%; left: 55%; animation-delay: -12s; }
+  @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,30px) scale(1.08); } }
+
+  /* ── WRAPPER ── */
+  .wrapper { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: rgba(10,15,30,0.72);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--text); letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo .logo-icon { width: 32px; height: 32px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 8px; display: grid; place-items: center; font-size: 0.85rem; }
+  .nav-links { display: flex; gap: 6px; }
+  .nav-links a { padding: 6px 14px; border-radius: 8px; font-size: 0.875rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: all 0.2s; }
+  .nav-links a:hover { color: var(--text); background: var(--surface2); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 100px 0 80px;
+    text-align: center;
+    position: relative;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 16px;
+    background: rgba(79,142,247,0.1);
+    border: 1px solid rgba(79,142,247,0.25);
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5.2rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 .gradient-text {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 60%, var(--accent4) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p {
+    margin: 20px auto 0;
+    max-width: 520px;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #2563eb);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(79,142,247,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(79,142,247,0.45); }
+  .btn-ghost {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { background: var(--surface); border-color: rgba(255,255,255,0.15); transform: translateY(-2px); }
+  .btn-accent2 {
+    background: linear-gradient(135deg, var(--accent2), #20c997);
+    color: #0a0f1e;
+    font-weight: 700;
+    box-shadow: 0 4px 20px rgba(56,217,169,0.3);
+  }
+  .btn-accent2:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(56,217,169,0.45); }
+
+  /* ── SECTION ── */
+  section { padding: 80px 0; }
+  .section-header { margin-bottom: 48px; }
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-tag::after { content: ''; flex: 0 0 24px; height: 2px; background: var(--accent); border-radius: 2px; }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1.2;
+  }
+  .section-sub { color: var(--muted); font-size: 1rem; margin-top: 10px; line-height: 1.6; font-weight: 300; }
+
+  /* ── STATS ROW ── */
+  .stats { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 60px; }
+  .stat-card {
+    flex: 1;
+    min-width: 160px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .stat-card:hover { transform: translateY(-4px); border-color: rgba(79,142,247,0.3); }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+  /* ── RESOURCE CARDS ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .resource-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: all 0.3s cubic-bezier(0.23,1,0.32,1);
+    position: relative;
+    overflow: hidden;
+  }
+  .resource-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--card-color, var(--accent)) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .resource-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); border-color: var(--card-color, var(--accent)); }
+  .resource-card:hover::before { opacity: 0.07; }
+  .card-icon-wrap {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .card-content { flex: 1; }
+  .card-title { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .card-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.65; font-weight: 300; }
+  .card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+  .card-link:hover { background: var(--card-color, var(--accent)); color: #fff; border-color: transparent; }
+
+  /* ── TOOLS SECTION ── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+  }
+  .tool-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .tool-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .tool-header {
+    padding: 20px 24px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tool-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; flex-shrink: 0; }
+  .tool-title { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; }
+  .tool-sub { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .tool-body { padding: 20px 24px; }
+
+  /* GPA Calculator */
+  .gpa-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+  .gpa-table th { font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; padding: 0 8px 10px 0; text-align: left; }
+  .gpa-table td { padding: 4px 8px 4px 0; }
+  .gpa-input, .gpa-select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .gpa-input:focus, .gpa-select:focus { border-color: var(--accent); }
+  .gpa-result {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    margin-top: 14px;
+  }
+  .gpa-value { font-family: 'Syne', sans-serif; font-size: 2.4rem; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .gpa-label { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+  .gpa-controls { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+
+  /* Timetable */
+  .timetable-wrap { overflow-x: auto; }
+  .timetable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    min-width: 400px;
+  }
+  .timetable th {
+    background: var(--surface2);
+    padding: 8px 6px;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: center;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .timetable td { padding: 4px; border: 1px solid var(--border); }
+  .timetable td:first-child { font-size: 0.72rem; color: var(--muted); font-weight: 500; padding: 4px 8px; background: var(--surface2); white-space: nowrap; }
+  .tt-cell {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    padding: 4px 6px;
+    outline: none;
+    resize: none;
+    min-height: 36px;
+    cursor: text;
+  }
+  .tt-cell::placeholder { color: rgba(136,152,170,0.35); }
+  .tt-cell:focus { background: rgba(79,142,247,0.07); border-radius: 6px; }
+
+  /* Utilities */
+  .util-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .util-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: block;
+  }
+  .util-item:hover { border-color: var(--accent); background: rgba(79,142,247,0.08); }
+  .util-icon2 { font-size: 1.3rem; margin-bottom: 6px; }
+  .util-name { font-size: 0.82rem; font-weight: 600; color: var(--text); }
+  .util-desc { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── FORM ── */
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
+  .form-label { font-size: 0.82rem; font-weight: 600; color: var(--text); letter-spacing: 0.01em; }
+  .form-control {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.2s;
+    width: 100%;
+    appearance: none;
+  }
+  .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(79,142,247,0.15); }
+  .form-control::placeholder { color: var(--muted); }
+  textarea.form-control { resize: vertical; min-height: 110px; }
+  .form-control.error { border-color: #f87171; }
+  .field-error { font-size: 0.75rem; color: #f87171; display: none; }
+  .field-error.show { display: block; }
+  .form-success {
+    display: none;
+    background: rgba(56,217,169,0.1);
+    border: 1px solid rgba(56,217,169,0.3);
+    border-radius: 10px;
+    padding: 16px 20px;
+    color: var(--accent2);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 16px;
+    align-items: center;
+    gap: 10px;
+  }
+  .form-success.show { display: flex; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 36px 0;
+    margin-top: 40px;
+  }
+  .footer-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-left .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.95rem; color: var(--text); display: flex; align-items: center; gap: 8px; }
+  .footer-left .footer-tagline { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+  .footer-copy { font-size: 0.78rem; color: var(--muted); text-align: right; }
+  .footer-links { display: flex; gap: 16px; }
+  .footer-links a { font-size: 0.8rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ── DIVIDER ── */
+  .divider { height: 1px; background: var(--border); margin: 0; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .form-card { padding: 24px; }
+    .stats { gap: 12px; }
+    .tools-grid { grid-template-columns: 1fr; }
+    .util-grid { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 60px 0 50px; }
+    section { padding: 60px 0; }
+  }
+  @media (max-width: 480px) {
+    .util-grid { grid-template-columns: 1fr; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── ANIMATIONS (scroll reveal) ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="mesh">
+  <span></span><span></span><span></span>
+</div>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="logo-icon"><i class="fa-solid fa-graduation-cap" style="color:#fff"></i></div>
+      Student Resources Hub
+    </a>
+    <div class="nav-links">
+      <a href="#resources">Resources</a>
+      <a href="#tools">Tools</a>
+      <a href="#request">Request</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="wrapper">
+  <section class="hero">
+    <div class="hero-badge"><i class="fa-solid fa-star"></i> Academic Excellence Platform</div>
+    <h1>Student<br><span class="gradient-text">Resources Hub</span></h1>
+    <p>Your one-stop platform for academic resources, smart tools, and everything you need to learn better and achieve more.</p>
+    <div class="hero-cta">
+      <a href="#resources" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> Explore Resources</a>
+      <a href="#tools" class="btn btn-ghost"><i class="fa-solid fa-calculator"></i> Academic Tools</a>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats reveal">
+    <div class="stat-card"><div class="stat-num">50+</div><div class="stat-label">Resource Links</div></div>
+    <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">Resource Categories</div></div>
+    <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Built-in Tools</div></div>
+    <div class="stat-card"><div class="stat-num">∞</div><div class="stat-label">Learning Potential</div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ── RESOURCES ── -->
+  <section id="resources">
+    <div class="section-header reveal">
+      <div class="section-tag"><i class="fa-solid fa-layer-group"></i> Browse All</div>
+      <h2 class="section-title">Study Resources</h2>
+      <p class="section-sub">Curated links to the best learning platforms, notes, and academic material — all in one place.</p>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- Study Materials -->
+      <div class="resource-card reveal" style="--card-color: #4f8ef7">
+        <div class="card-icon-wrap" style="background:rgba(79,142,247,0.15)">
+          <i class="fa-solid fa-books" style="color:#4f8ef7"></i>
+        </div>
+        <div class="card-content">
+          <div class="card-title">Study Materials</div>
+          <div class="card-desc">Structured learning material, textbooks, and curated content to build a solid academic foundation.</div>
+        </div>
+        <div class="card-links">
+          <a href="https://www.khanacademy.org" target="_blank" class="card-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Khan Academy</a>
+          <a href="https://ocw.mit.edu" target="_blank" class="card-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> MIT OpenCourseWare</a>
+        </div>
+      </div>
+
+      <!-- Lecture Notes -->
+      <div class="resource-card reveal" style="--card-color: #38d9a9">
+        <div class="card-icon-wrap" style="background:rgba(56,217,169,0.15)">
+          <i class="fa-solid fa-file-lines" style="color:#38d9a9"></i>
+        </div>
+        <div class="card-content">
+          <div class="card-title">Lecture Notes</div>
+          <div class="card-desc">Access free lecture notes, slides, and course materials from top universities worldwide.</div>
+        </div>
+        <div class="card-links">
+          <a href="https://nptel.ac.in" target="_blank" class="card-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> NPTEL</a>
+          <a href="https://www.studocu.com" target="_blank" class="card-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Studocu</a>
+        </div>
+      </div>
+
+      <!-- Academic Resources -->
+      <div class="resource-card reveal" style="--card-color: #c084fc">
+        <div class="card-icon-wrap" style="background:rgba(192,132,252,0.15)">
+          <i class="fa-solid fa-university" style="color:#c084fc"></i>
+        </div>
+        <div class="card-content">
+          <div class="card-title">Academic Resources</div>
+          <div class="card-desc">Digital libraries, academic databases, and e-learning portals to supplement classroom learning.</div>
+        </div>
+        <div class="card-links">
+          <a href="https://www.jstor.org" target="_blank" class="card-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> JSTOR</a>
+          <a href="https://archive.org" target="_blank" class="card-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Internet Archive</a>
+        </div>
+      </div>
+
+      <!-- Online Courses -->
+      <div class="resource-card reveal" style="--card-color: #f7934c">
+        <div class="card-icon-wrap" style="background:rgba(247,147,76,0.15)">
+          <i class="fa-solid fa-play-circle" style="color:#f7934c"></i>
+        </div>
+        <div class="card-content">
+          <div class="card-title">Online Courses</div>
+          <div class="card-desc">Enroll in world-class courses across every discipline — from beginner to advanced, free and paid.</div>
+        </div>
+        <div class="card-links">
+          <a href="https://www.coursera.org" target="_blank" class="card-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Coursera</a>
+          <a href="https://www.edx.org" target="_blank" class="card-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> edX</a>
+          <a href="https://www.udemy.com" target="_blank" class="card-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Udemy</a>
+        </div>
+      </div>
+
+      <!-- Programming -->
+      <div class="resource-card reveal" style="--card-color: #facc15">
+        <div class="card-icon-wrap" style="background:rgba(250,204,21,0.12)">
+          <i class="fa-solid fa-code" style="color:#facc15"></i>
+        </div>
+        <div class="card-content">
+          <div class="card-title">Programming Resources</div>
+          <div class="card-desc">Master coding with tutorials, problem sets, competitive programming platforms, and developer docs.</div>
+        </div>
+        <div class="card-links">
+          <a href="https://www.geeksforgeeks.org" target="_blank" class="card-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> GeeksforGeeks</a>
+          <a href="https://leetcode.com" target="_blank" class="card-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> LeetCode</a>
+          <a href="https://developer.mozilla.org" target="_blank" class="card-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> MDN Docs</a>
+        </div>
+      </div>
+
+      <!-- Research Papers -->
+      <div class="resource-card reveal" style="--card-color: #fb7185">
+        <div class="card-icon-wrap" style="background:rgba(251,113,133,0.15)">
+          <i class="fa-solid fa-microscope" style="color:#fb7185"></i>
+        </div>
+        <div class="card-content">
+          <div class="card-title">Research Papers</div>
+          <div class="card-desc">Explore peer-reviewed research papers, journals, and academic citations across all domains of study.</div>
+        </div>
+        <div class="card-links">
+          <a href="https://scholar.google.com" target="_blank" class="card-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Google Scholar</a>
+          <a href="https://arxiv.org" target="_blank" class="card-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> arXiv</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" class="card-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> PubMed</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── TOOLS ── -->
+  <section id="tools">
+    <div class="section-header reveal">
+      <div class="section-tag"><i class="fa-solid fa-wrench"></i> Built-in</div>
+      <h2 class="section-title">Academic Tools</h2>
+      <p class="section-sub">Simple, functional tools to help you plan, calculate, and stay organized throughout your semester.</p>
+    </div>
+
+    <div class="tools-grid">
+
+      <!-- GPA Calculator -->
+      <div class="tool-card reveal">
+        <div class="tool-header">
+          <div class="tool-icon" style="background:rgba(79,142,247,0.15)"><i class="fa-solid fa-calculator" style="color:#4f8ef7"></i></div>
+          <div>
+            <div class="tool-title">GPA Calculator</div>
+            <div class="tool-sub">Enter grades to compute your semester GPA</div>
+          </div>
+        </div>
+        <div class="tool-body">
+          <div class="gpa-controls">
+            <button class="btn btn-ghost" onclick="addGPARow()" style="font-size:0.8rem;padding:8px 14px"><i class="fa-solid fa-plus"></i> Add Course</button>
+            <button class="btn btn-ghost" onclick="clearGPA()" style="font-size:0.8rem;padding:8px 14px"><i class="fa-solid fa-trash"></i> Clear</button>
+          </div>
+          <table class="gpa-table">
+            <thead>
+              <tr>
+                <th style="width:38%">Course</th>
+                <th style="width:30%">Grade</th>
+                <th style="width:22%">Credits</th>
+                <th style="width:10%"></th>
+              </tr>
+            </thead>
+            <tbody id="gpa-body">
+              <tr>
+                <td><input class="gpa-input" placeholder="e.g. Mathematics" /></td>
+                <td>
+                  <select class="gpa-select">
+                    <option value="4.0">A+ (4.0)</option>
+                    <option value="4.0">A (4.0)</option>
+                    <option value="3.7">A- (3.7)</option>
+                    <option value="3.3">B+ (3.3)</option>
+                    <option value="3.0" selected>B (3.0)</option>
+                    <option value="2.7">B- (2.7)</option>
+                    <option value="2.3">C+ (2.3)</option>
+                    <option value="2.0">C (2.0)</option>
+                    <option value="1.7">C- (1.7)</option>
+                    <option value="1.3">D+ (1.3)</option>
+                    <option value="1.0">D (1.0)</option>
+                    <option value="0.0">F (0.0)</option>
+                  </select>
+                </td>
+                <td><input class="gpa-input" type="number" min="1" max="6" value="3" placeholder="3" /></td>
+                <td><button onclick="removeGPARow(this)" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.9rem"><i class="fa-solid fa-xmark"></i></button></td>
+              </tr>
+              <tr>
+                <td><input class="gpa-input" placeholder="e.g. Physics" /></td>
+                <td>
+                  <select class="gpa-select">
+                    <option value="4.0">A+ (4.0)</option>
+                    <option value="4.0" selected>A (4.0)</option>
+                    <option value="3.7">A- (3.7)</option>
+                    <option value="3.3">B+ (3.3)</option>
+                    <option value="3.0">B (3.0)</option>
+                    <option value="2.7">B- (2.7)</option>
+                    <option value="2.3">C+ (2.3)</option>
+                    <option value="2.0">C (2.0)</option>
+                    <option value="1.7">C- (1.7)</option>
+                    <option value="1.3">D+ (1.3)</option>
+                    <option value="1.0">D (1.0)</option>
+                    <option value="0.0">F (0.0)</option>
+                  </select>
+                </td>
+                <td><input class="gpa-input" type="number" min="1" max="6" value="4" placeholder="4" /></td>
+                <td><button onclick="removeGPARow(this)" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.9rem"><i class="fa-solid fa-xmark"></i></button></td>
+              </tr>
+            </tbody>
+          </table>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:0" onclick="calculateGPA()">
+            <i class="fa-solid fa-chart-bar"></i> Calculate GPA
+          </button>
+          <div class="gpa-result" id="gpa-result">
+            <div class="gpa-value" id="gpa-value">—</div>
+            <div class="gpa-label" id="gpa-label">Click Calculate to see your GPA</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timetable Planner -->
+      <div class="tool-card reveal">
+        <div class="tool-header">
+          <div class="tool-icon" style="background:rgba(56,217,169,0.15)"><i class="fa-solid fa-calendar-week" style="color:#38d9a9"></i></div>
+          <div>
+            <div class="tool-title">Timetable Planner</div>
+            <div class="tool-sub">Plan your weekly class schedule</div>
+          </div>
+        </div>
+        <div class="tool-body">
+          <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+            <button class="btn btn-ghost" onclick="clearTimetable()" style="font-size:0.78rem;padding:7px 12px"><i class="fa-solid fa-eraser"></i> Clear All</button>
+            <button class="btn btn-accent2" onclick="saveTimetable()" style="font-size:0.78rem;padding:7px 12px"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+          </div>
+          <div class="timetable-wrap">
+            <table class="timetable" id="timetable">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th>
+                </tr>
+              </thead>
+              <tbody id="timetable-body"></tbody>
+            </table>
+          </div>
+          <p id="tt-save-msg" style="font-size:0.75rem;color:var(--accent2);margin-top:10px;display:none"><i class="fa-solid fa-check"></i> Timetable saved to session!</p>
+        </div>
+      </div>
+
+      <!-- Academic Utilities -->
+      <div class="tool-card reveal">
+        <div class="tool-header">
+          <div class="tool-icon" style="background:rgba(192,132,252,0.15)"><i class="fa-solid fa-toolbox" style="color:#c084fc"></i></div>
+          <div>
+            <div class="tool-title">Academic Utilities</div>
+            <div class="tool-sub">Handy tools & external resources</div>
+          </div>
+        </div>
+        <div class="tool-body">
+          <div class="util-grid">
+            <a href="https://www.wolframalpha.com" target="_blank" class="util-item">
+              <div class="util-icon2">🔢</div>
+              <div class="util-name">WolframAlpha</div>
+              <div class="util-desc">Math & science solver</div>
+            </a>
+            <a href="https://www.grammarly.com" target="_blank" class="util-item">
+              <div class="util-icon2">✍️</div>
+              <div class="util-name">Grammarly</div>
+              <div class="util-desc">Writing assistant</div>
+            </a>
+            <a href="https://www.zotero.org" target="_blank" class="util-item">
+              <div class="util-icon2">📚</div>
+              <div class="util-name">Zotero</div>
+              <div class="util-desc">Citation manager</div>
+            </a>
+            <a href="https://www.overleaf.com" target="_blank" class="util-item">
+              <div class="util-icon2">📄</div>
+              <div class="util-name">Overleaf</div>
+              <div class="util-desc">LaTeX editor</div>
+            </a>
+            <a href="https://www.notion.so" target="_blank" class="util-item">
+              <div class="util-icon2">🗂️</div>
+              <div class="util-name">Notion</div>
+              <div class="util-desc">Notes & organisation</div>
+            </a>
+            <a href="https://www.desmos.com/calculator" target="_blank" class="util-item">
+              <div class="util-icon2">📈</div>
+              <div class="util-name">Desmos</div>
+              <div class="util-desc">Graphing calculator</div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── REQUEST FORM ── -->
+  <section id="request">
+    <div class="section-header reveal" style="text-align:center">
+      <div class="section-tag" style="justify-content:center"><i class="fa-solid fa-message"></i> Community</div>
+      <h2 class="section-title">Request a Resource</h2>
+      <p class="section-sub">Can't find what you're looking for? Suggest a resource or improvement and we'll add it.</p>
+    </div>
+
+    <div class="form-card reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Your Name <span style="color:#f87171">*</span></label>
+          <input type="text" class="form-control" id="f-name" placeholder="e.g. Riya Sharma" />
+          <span class="field-error" id="e-name">Please enter your name.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address <span style="color:#f87171">*</span></label>
+          <input type="email" class="form-control" id="f-email" placeholder="you@university.edu" />
+          <span class="field-error" id="e-email">Please enter a valid email.</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Resource Type <span style="color:#f87171">*</span></label>
+        <select class="form-control" id="f-type">
+          <option value="">— Select a category —</option>
+          <option>Study Materials</option>
+          <option>Lecture Notes</option>
+          <option>Online Course</option>
+          <option>Programming Resource</option>
+          <option>Research Paper</option>
+          <option>Academic Tool</option>
+          <option>Other</option>
+        </select>
+        <span class="field-error" id="e-type">Please select a resource type.</span>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description / Suggestion <span style="color:#f87171">*</span></label>
+        <textarea class="form-control" id="f-desc" placeholder="Describe the resource you'd like to see, or share your feedback and suggestions..."></textarea>
+        <span class="field-error" id="e-desc">Please provide a description (min. 20 characters).</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:14px" onclick="submitForm()">
+        <i class="fa-solid fa-paper-plane"></i> Submit Request
+      </button>
+      <div class="form-success" id="form-success">
+        <i class="fa-solid fa-circle-check" style="font-size:1.2rem"></i>
+        Thank you! Your request has been received. We'll review it and add it soon.
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="footer-logo">
+        <div style="width:26px;height:26px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:7px;display:grid;place-items:center;font-size:0.7rem"><i class="fa-solid fa-graduation-cap" style="color:#fff"></i></div>
+        Student Resources Hub
+      </div>
+      <div class="footer-tagline">Helping students learn better, one resource at a time.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+      <div class="footer-links">
+        <a href="#resources">Resources</a>
+        <a href="#tools">Tools</a>
+        <a href="#request">Feedback</a>
+      </div>
+      <div class="footer-copy">© 2026 Student Resources Hub. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ── GPA CALCULATOR ── */
+const grades = [
+  {v:'4.0',l:'A+ (4.0)'},{v:'4.0',l:'A (4.0)'},{v:'3.7',l:'A- (3.7)'},
+  {v:'3.3',l:'B+ (3.3)'},{v:'3.0',l:'B (3.0)'},{v:'2.7',l:'B- (2.7)'},
+  {v:'2.3',l:'C+ (2.3)'},{v:'2.0',l:'C (2.0)'},{v:'1.7',l:'C- (1.7)'},
+  {v:'1.3',l:'D+ (1.3)'},{v:'1.0',l:'D (1.0)'},{v:'0.0',l:'F (0.0)'}
+];
+
+function gradeSelect(selected='3.0') {
+  return `<select class="gpa-select">${grades.map(g=>`<option value="${g.v}"${g.v===selected&&g.l.includes(selected===g.v&&g.l.startsWith('B ')?'B (':'')?' selected':''}>​${g.l}</option>`).join('')}</select>`;
+}
+
+function makeGradeSelect(sel) {
+  const s = document.createElement('select');
+  s.className = 'gpa-select';
+  grades.forEach(g => {
+    const o = document.createElement('option');
+    o.value = g.v; o.textContent = g.l;
+    if (g.l === sel) o.selected = true;
+    s.appendChild(o);
+  });
+  return s;
+}
+
+function addGPARow() {
+  const tb = document.getElementById('gpa-body');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><input class="gpa-input" placeholder="Course name" /></td>
+    <td></td>
+    <td><input class="gpa-input" type="number" min="1" max="6" value="3" placeholder="3" /></td>
+    <td><button onclick="removeGPARow(this)" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:0.9rem"><i class="fa-solid fa-xmark"></i></button></td>`;
+  const selTd = tr.querySelectorAll('td')[1];
+  selTd.appendChild(makeGradeSelect('B (3.0)'));
+  tb.appendChild(tr);
+}
+
+function removeGPARow(btn) {
+  const rows = document.querySelectorAll('#gpa-body tr');
+  if (rows.length > 1) btn.closest('tr').remove();
+}
+
+function clearGPA() {
+  const tb = document.getElementById('gpa-body');
+  tb.innerHTML = '';
+  addGPARow();
+  document.getElementById('gpa-value').textContent = '—';
+  document.getElementById('gpa-label').textContent = 'Click Calculate to see your GPA';
+}
+
+function calculateGPA() {
+  const rows = document.querySelectorAll('#gpa-body tr');
+  let totalPoints = 0, totalCredits = 0;
+  rows.forEach(row => {
+    const sel = row.querySelector('select');
+    const credits = parseFloat(row.querySelectorAll('input')[1]?.value) || 0;
+    if (sel && credits > 0) {
+      totalPoints += parseFloat(sel.value) * credits;
+      totalCredits += credits;
+    }
+  });
+  const val = document.getElementById('gpa-value');
+  const lbl = document.getElementById('gpa-label');
+  if (totalCredits === 0) { val.textContent = '—'; lbl.textContent = 'Add at least one course with credits.'; return; }
+  const gpa = (totalPoints / totalCredits).toFixed(2);
+  val.textContent = gpa;
+  let status = gpa >= 3.7 ? '🎉 Excellent — Dean\'s List!' : gpa >= 3.0 ? '👍 Good Standing' : gpa >= 2.0 ? '📚 Satisfactory' : '⚠️ Academic Probation';
+  lbl.textContent = `${totalCredits} credits · ${status}`;
+}
+
+/* ── TIMETABLE ── */
+const times = ['8:00 AM','9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM'];
+const days = ['Mon','Tue','Wed','Thu','Fri'];
+const SAVE_KEY = 'srh_timetable';
+
+function buildTimetable() {
+  const tb = document.getElementById('timetable-body');
+  const saved = JSON.parse(sessionStorage.getItem(SAVE_KEY) || '{}');
+  tb.innerHTML = '';
+  times.forEach((t, ti) => {
+    const tr = document.createElement('tr');
+    let html = `<td>${t}</td>`;
+    days.forEach((d, di) => {
+      const key = `${ti}-${di}`;
+      html += `<td><textarea class="tt-cell" data-key="${key}" placeholder="—">${saved[key]||''}</textarea></td>`;
+    });
+    tr.innerHTML = html;
+    tb.appendChild(tr);
+  });
+}
+
+function saveTimetable() {
+  const data = {};
+  document.querySelectorAll('.tt-cell').forEach(cell => { data[cell.dataset.key] = cell.value; });
+  sessionStorage.setItem(SAVE_KEY, JSON.stringify(data));
+  const msg = document.getElementById('tt-save-msg');
+  msg.style.display = 'block';
+  setTimeout(() => msg.style.display = 'none', 2500);
+}
+
+function clearTimetable() {
+  sessionStorage.removeItem(SAVE_KEY);
+  buildTimetable();
+}
+
+buildTimetable();
+
+/* ── FORM VALIDATION ── */
+function submitForm() {
+  const fields = [
+    { id: 'f-name', err: 'e-name', validate: v => v.trim().length >= 2 },
+    { id: 'f-email', err: 'e-email', validate: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) },
+    { id: 'f-type', err: 'e-type', validate: v => v !== '' },
+    { id: 'f-desc', err: 'e-desc', validate: v => v.trim().length >= 20 },
+  ];
+  let valid = true;
+  fields.forEach(({ id, err, validate }) => {
+    const el = document.getElementById(id);
+    const errEl = document.getElementById(err);
+    if (!validate(el.value)) {
+      el.classList.add('error');
+      errEl.classList.add('show');
+      valid = false;
+    } else {
+      el.classList.remove('error');
+      errEl.classList.remove('show');
+    }
+    el.addEventListener('input', () => { el.classList.remove('error'); errEl.classList.remove('show'); }, { once: true });
+  });
+  if (!valid) return;
+  document.getElementById('form-success').classList.add('show');
+  fields.forEach(({ id }) => { document.getElementById(id).value = ''; });
+  setTimeout(() => document.getElementById('form-success').classList.remove('show'), 5000);
+}
+</script>
+</body>
+</html>
